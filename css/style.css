@@ -1,0 +1,150 @@
+:root {
+  --primary: #071f4e;
+  --secondary: #b5863b;
+  --bg: #ffffff;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  outline: none;
+  border: none;
+  text-decoration: none;
+}
+
+body {
+  font-family: "Lato", "Atkinson Hyperlegible";
+  background-color: var(--bg);
+  color: var(--primary);
+}
+
+/* Navbar Styles */
+
+.navbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1.4rem 7%;
+  background-color: var(--primary);
+  border-bottom: 1px solid var(--secondary);
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 9999;
+}
+
+.navbar .logo img {
+  width: 150px;
+  height: auto;
+}
+
+.navbar .navbar-nav a {
+  color: var(--bg);
+  display: inline-block;
+  font-size: 1.2rem;
+  margin: 0 1rem;
+}
+
+.navbar .navbar-nav a:hover {
+  color: var(--secondary);
+  transition: 0.3s;
+}
+
+.navbar .navbar-nav a::after {
+  content: "";
+  display: block;
+  padding-bottom: 0.5rem;
+  border-bottom: 0.1rem solid var(--secondary);
+  transform: scaleX(0);
+}
+
+.navbar .navbar-nav a:hover::after {
+  transform: scaleX(0.7);
+  transition: transform 0.3s ease;
+}
+
+.navbar .navbar-extra a {
+  color: var(--bg);
+  margin: 0 0.5rem;
+}
+
+.navbar .navbar-extra a:hover {
+  color: var(--secondary);
+  transition: 0.3s;
+}
+
+#hamburger-menu {
+  display: none;
+}
+
+/* Media Queries */
+
+/* Laptop */
+@media (max-width: 1024px) {
+  .navbar {
+    padding: 1.4rem 5%;
+  }
+
+  .navbar .logo img {
+    width: 200px;
+  }
+
+  .navbar .navbar-nav a {
+    font-size: 1rem;
+    margin: 0 0.5rem;
+  }
+}
+
+/* Tablet */
+@media (max-width: 768px) {
+  .navbar {
+    padding: 1.4rem 3%;
+  }
+
+  .navbar .logo img {
+    width: 100px;
+  }
+
+  .navbar .navbar-nav a {
+    font-size: 0.9rem;
+    margin: 0 0.3rem;
+  }
+
+  #hamburger-menu {
+    display: inline-block;
+  }
+
+  .navbar .navbar-nav {
+    position: absolute;
+    top: 100%;
+    right: -100%;
+    background-color: var(--secondary);
+    width: 30rem;
+    height: 100vh;
+    transition: 0.3s;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .navbar .navbar-nav.active {
+    right: 0;
+  }
+}
+
+/* Mobile Phone */
+@media (max-width: 450px) {
+  .navbar {
+    padding: 1.4rem 2%;
+  }
+
+  .navbar .logo img {
+    width: 80px;
+  }
+
+  .navbar .navbar-nav a {
+    font-size: 0.8rem;
+    margin: 0 0.2rem;
+  }
+}
