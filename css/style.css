@@ -35,10 +35,14 @@ body {
   z-index: 9999;
 }
 
+/* Logo yang ada di navbar  */
+
 .navbar .logo img {
   width: 150px;
   height: auto;
 }
+
+/* Pilihan navbar ( yg ditengah ) */
 
 .navbar .navbar-nav a {
   color: var(--bg);
@@ -64,6 +68,8 @@ body {
   transform: scaleX(0.7);
   transition: transform 0.3s ease;
 }
+
+/* Navbar extra */
 
 .navbar .navbar-extra a {
   color: var(--bg);
@@ -108,13 +114,15 @@ body {
   }
 
   .navbar .navbar-nav a {
-    font-size: 0.9rem;
+    font-size: 1.2rem;
     margin: 0 0.3rem;
   }
 
   #hamburger-menu {
     display: inline-block;
   }
+
+  /* Sidebar ketika di Tablet & Mobile */
 
   .navbar .navbar-nav {
     position: absolute;
@@ -123,9 +131,27 @@ body {
     background-color: var(--secondary);
     width: 30rem;
     height: 100vh;
+    padding: 1.2rem 2rem;
     transition: 0.3s;
     display: flex;
     flex-direction: column;
+    align-items: center;
+  }
+
+  .navbar .navbar-nav a {
+    margin: 0.3rem 0;
+  }
+
+  .navbar .navbar-nav a::after {
+    content: "";
+    display: block;
+    padding-bottom: 0.5rem;
+    border-bottom: 0.1rem solid var(--primary);
+    transform: scaleX(0);
+  }
+
+  .navbar .navbar-nav a:hover {
+    color: var(--primary);
   }
 
   .navbar .navbar-nav.active {
